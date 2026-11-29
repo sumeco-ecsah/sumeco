@@ -6,11 +6,15 @@ Sitio del grupo de investigación **SUMECO (Sujeto, Mente y Comunidad)** de la U
 
 ## Qué contiene
 
-- Presentación del grupo, misión y visión 2035
-- Las cinco líneas de investigación
-- Los programas de la UNAD a los que aporta
-- Un explorador de la producción, con filtros por tipo y por año
-- Los integrantes activos del grupo
+- `index.html`: presentación del grupo, misión, visión 2035, programas de la UNAD a los que aporta, líneas, resumen de la producción e integrantes
+- `lineas.html` y `linea-01.html` a `linea-05.html`: las cinco líneas de investigación
+- `produccion.html`: buscador de los productos registrados en GrupLAC desde 2008, con filtros por línea, dimensión, tipo y año
+- `productividad.html`: indicadores y gráficos de la producción
+- `integrantes.html`: los integrantes activos, con enlace a su CvLAC
+- `creditos.html`: créditos del sitio y cómo citarlo (APA 7)
+- `privacidad.html`, `cookies.html` y `aviso-legal.html`: tratamiento de datos, cookies y aviso legal
+
+El sitio es estático: no usa cookies, analítica ni formularios. Las páginas se generan con los scripts de la carpeta de la propuesta de diseño del 28 de noviembre de 2026.
 
 ## Acerca del grupo
 
