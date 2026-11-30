@@ -10,6 +10,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Línea 03: Territorios, mediaciones y tecnologías · SUMECO</title>
 <meta name="description" content="Analiza cómo la comunicación, los medios y las tecnologías transforman la vida en los territorios, y cómo los territorios se apropian de ellos.">
+<link rel="canonical" href="https://sumeco-ecsah.github.io/sumeco/linea-03.html">
+<meta name="theme-color" content="#1B365D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="SUMECO · UNAD">
+<meta property="og:title" content="Línea 03: Territorios, mediaciones y tecnologías · SUMECO">
+<meta property="og:description" content="Analiza cómo la comunicación, los medios y las tecnologías transforman la vida en los territorios, y cómo los territorios se apropian de ellos.">
+<meta property="og:url" content="https://sumeco-ecsah.github.io/sumeco/linea-03.html">
+<meta property="og:image" content="https://sumeco-ecsah.github.io/sumeco/img/sumeco-compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo del grupo de investigación SUMECO, Sujeto, Mente y Comunidad">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -340,9 +353,18 @@ img { display: block; max-width: 100%; height: auto; }
 @media print {
   .ap h1, .ph h1, .ln-txt h1, .sec-cab h2, .ln-sec h2, .pr-sec h2, .leg-txt h2, .pg-cab h3 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Accesibilidad: enlace para saltar al contenido, visible solo al recibir el foco */
+.saltar { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--m-azul); color: #FFFFFF;
+  padding: 10px 16px; font-weight: 600; text-decoration: none; }
+.saltar:focus { top: 12px; }
+main:focus { outline: none; }
+.n404 { list-style: none; padding: 0; margin: 0 0 64px; display: grid; gap: 14px; font-size: 18px; }
+.n404 a { color: var(--m-azul); }
 </style>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cab">
   <div class="cont">
     <a class="marca" href="index.html" aria-label="SUMECO, inicio">
@@ -371,7 +393,7 @@ img { display: block; max-width: 100%; height: auto; }
     </details>
   </div>
 </header>
-<main>
+<main id="contenido" tabindex="-1">
   <section>
     <div class="cont ln-cab">
       <p class="migas"><a href="index.html">Inicio</a> / <a href="lineas.html">Líneas</a> / 03</p>
