@@ -324,6 +324,16 @@ img { display: block; max-width: 100%; height: auto; }
   -webkit-text-fill-color: transparent; width: fit-content; max-width: 100%; }
 .ap h1 span { color: transparent; font-weight: 300; }
 .sec-cab h2, .ap h1 { justify-self: start; }
+/* Menú: letra un punto más gruesa y subrayado con la raya tricolor (crece al pasar el mouse) */
+.nav a { font-weight: 500; color: var(--m-azul); border-bottom: 0; position: relative; }
+.nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--raya);
+  transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav a:hover::after, .nav a:focus-visible::after, .nav a[aria-current]::after { transform: scaleX(1); }
+.nav a[aria-current] { color: var(--tinta); font-weight: 600; }
+.menu-m nav a { font-weight: 500; color: var(--m-azul); }
+.menu-m nav a[aria-current] { color: var(--tinta); font-weight: 600; box-shadow: inset 3px 0 0 var(--m-coral); padding-left: 10px; }
+@media (prefers-reduced-motion: reduce) { .nav a::after { transition: none; } }
+@media (forced-colors: active) { .nav a[aria-current] { text-decoration: underline; } }
 @media (forced-colors: active) {
   .ap h1, .ph h1, .ln-txt h1, .sec-cab h2, .ln-sec h2, .pr-sec h2, .leg-txt h2, .pg-cab h3 { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
 }
