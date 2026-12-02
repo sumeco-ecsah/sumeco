@@ -347,6 +347,17 @@ img { display: block; max-width: 100%; height: auto; }
 .menu-m nav a[aria-current] { color: var(--tinta); font-weight: 600; box-shadow: inset 3px 0 0 var(--m-coral); padding-left: 10px; }
 @media (prefers-reduced-motion: reduce) { .nav a::after { transition: none; } }
 @media (forced-colors: active) { .nav a[aria-current] { text-decoration: underline; } }
+/* Sistema tipográfico: una sola escala para todo el sitio.
+   12 px notas y leyendas · 13 px rótulos · 14 px interfaz y texto secundario · 15 px texto de apoyo · 17 px texto corrido.
+   Rótulos: 13 px, sin espaciado extra; en color de marca con peso 600, en gris con peso 500. */
+main .rot, .ap .rot { font-size: 13px; font-weight: 500; letter-spacing: normal; }
+.prop-e, .pg-l, .l-n { font-size: 13px; font-weight: 600; letter-spacing: normal; }
+.busca label, .leg-tab th, .pr-tabla thead th { font-size: 13px; font-weight: 500; letter-spacing: normal; }
+.dims .dd { font-size: 13px; }
+.h-c small { font-size: 12px; }
+.cr-p p.bio, .h-n, .leg-tab, .leg-bor { font-size: 15px !important; }
+.pg-g li { font-size: 15px; }
+.ln-d { font-size: 17px; }
 @media (forced-colors: active) {
   .ap h1, .ph h1, .ln-txt h1, .sec-cab h2, .ln-sec h2, .pr-sec h2, .leg-txt h2, .pg-cab h3 { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
 }
