@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo del grupo de investigación SUMECO, Sujeto, Mente y Comunidad">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ResearchOrganization", "name": "SUMECO · Sujeto, Mente y Comunidad", "alternateName": "SUMECO", "url": "https://sumeco-ecsah.github.io/sumeco/", "logo": "https://sumeco-ecsah.github.io/sumeco/img/sumeco-compartir.jpg", "description": "Grupo de investigación de la Escuela de Ciencias Sociales, Artes y Humanidades (ECSAH) de la Universidad Nacional Abierta y a Distancia (UNAD), categoría A de Minciencias.", "parentOrganization": {"@type": "CollegeOrUniversity", "name": "Universidad Nacional Abierta y a Distancia (UNAD)", "url": "https://www.unad.edu.co/"}, "address": {"@type": "PostalAddress", "addressLocality": "La Tebaida", "addressRegion": "Quindío", "addressCountry": "CO"}, "knowsAbout": ["Dinámicas sociales e innovaciones situadas", "Salud mental, bienestar y prácticas psicosociales", "Territorios, mediaciones y tecnologías", "Artes y contextos en la era digital", "Horizontes del pensamiento filosófico"], "numberOfEmployees": {"@type": "QuantitativeValue", "value": 29}, "sameAs": ["https://scienti.minciencias.gov.co/gruplac/jsp/visualiza/visualizagr.jsp?nro=00000000007065"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ResearchOrganization", "name": "SUMECO · Sujeto, Mente y Comunidad", "alternateName": "SUMECO", "url": "https://sumeco-ecsah.github.io/sumeco/", "logo": "https://sumeco-ecsah.github.io/sumeco/img/sumeco-compartir.jpg", "description": "Grupo de investigación de la Escuela de Ciencias Sociales, Artes y Humanidades (ECSAH) de la Universidad Nacional Abierta y a Distancia (UNAD), categoría A de Minciencias.", "parentOrganization": {"@type": "CollegeOrUniversity", "name": "Universidad Nacional Abierta y a Distancia (UNAD)", "url": "https://www.unad.edu.co/"}, "address": {"@type": "PostalAddress", "addressLocality": "La Tebaida", "addressRegion": "Quindío", "addressCountry": "CO"}, "knowsAbout": ["Dinámicas sociales e innovaciones situadas", "Salud mental, bienestar y prácticas psicosociales", "Territorios, mediaciones y tecnologías", "Las artes y los contextos en la era digital", "Horizontes del pensamiento filosófico"], "numberOfEmployees": {"@type": "QuantitativeValue", "value": 29}, "sameAs": ["https://scienti.minciencias.gov.co/gruplac/jsp/visualiza/visualizagr.jsp?nro=00000000007065"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -107,11 +107,24 @@ img { display: block; max-width: 100%; height: auto; }
 .dims .dn { grid-column: 2; font-size: 14px; font-weight: 500; }
 .dims .dd { grid-column: 2; font-size: 12.5px; color: var(--gris); }
 .c-anios { grid-column: 4 / -1; }
-.c-anios figcaption { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--gris); margin-bottom: 14px; flex-wrap: wrap; }
-.c-anios svg { width: 100%; height: auto; overflow: visible; }
-.c-anios rect { fill: var(--tinta); }
-.c-anios rect.curso { fill: none; stroke: var(--tinta); stroke-width: 1; stroke-dasharray: 2 2; }
-.c-anios text { font-family: var(--sans); font-size: 11px; fill: var(--gris); }
+.c-anios figcaption { margin-bottom: 28px; }
+.c-anios figcaption b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.25; letter-spacing: -.01em; }
+.c-anios figcaption span { display: block; font-size: 13px; color: var(--gris); margin-top: 6px; }
+.ba-zona { position: relative; height: clamp(160px, 18vw, 230px); display: flex; align-items: flex-end; gap: clamp(3px, .5vw, 8px); border-bottom: 1px solid var(--tinta); }
+.ba-b { position: relative; flex: 1; background: var(--tinta); transition: background .2s ease; }
+.ba-b.curso { background: #B9BFC6; }
+.ba-b:hover { background: var(--m-azul); }
+.ba-b.curso:hover { background: #8E98A3; }
+.ba-v { position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, -4px); font-size: 12px; font-weight: 600; color: var(--tinta);
+  white-space: nowrap; background: var(--papel, #FBFBF9); padding: 1px 4px; opacity: 0; pointer-events: none; transition: opacity .15s ease; z-index: 2; }
+.ba-b:hover .ba-v { opacity: 1; }
+.ba-prom { position: absolute; border-top: 1.5px dashed var(--m-coral); pointer-events: none; }
+.ba-prom span { position: absolute; left: 0; bottom: 3px; font-size: 12px; font-weight: 600; color: var(--m-coral); background: var(--papel, #FBFBF9); padding: 0 4px; white-space: nowrap; }
+.ba-ejes { display: flex; gap: clamp(3px, .5vw, 8px); margin-top: 8px; }
+.ba-ejes span { flex: 1; font-size: 13px; color: var(--gris); text-align: center; white-space: nowrap; overflow: visible; display: flex; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .ba-b, .ba-v { transition: none; } }
+.solo-raton { font-style: normal; }
+@media (hover: none) { .solo-raton { display: none; } }
 
 /* Publicaciones */
 .pubs { list-style: none; border-top: 1px solid var(--tinta); }
@@ -313,6 +326,28 @@ img { display: block; max-width: 100%; height: auto; }
 .ln-txt h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.06; letter-spacing: -.02em; }
 .ln-q { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; margin-top: 16px; }
 .ln-d { font-size: 16.5px; max-width: 58ch; margin-top: 16px; color: #3E4248; }
+.ln-fuente { font-size: 12px; color: var(--gris); max-width: 72ch; margin-top: 14px; line-height: 1.5; }
+.lineas .l-d { grid-column: 2 / span 9; font-size: 15px; line-height: 1.55; color: #3E4248; max-width: 72ch; }
+.lineas-d .l-d { margin-top: 8px; }
+/* Portada: la descripción se despliega al pasar el ratón o al llegar con el teclado */
+.lineas:not(.lineas-d) .l-d { max-height: 0; opacity: 0; overflow: hidden; margin-top: 0;
+  transition: max-height .4s ease, opacity .3s ease, margin-top .4s ease; }
+.lineas:not(.lineas-d) a:hover .l-d, .lineas:not(.lineas-d) a:focus-visible .l-d { max-height: 9em; opacity: 1; margin-top: 8px; }
+@media (hover: none) { .lineas:not(.lineas-d) .l-d { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lineas:not(.lineas-d) .l-d { transition: none; } }
+@media (max-width: 640px) { .lineas .l-d { grid-column: 2 / -1; } }
+/* Portada: cifras enlazadas */
+.datos a.dato { display: block; border-left: 1px solid var(--regla); padding-left: 14px; color: inherit; text-decoration: none;
+  transition: border-color .25s ease; }
+.datos .d-ir { display: block; margin-top: 10px; font-style: normal; font-size: 12px; font-weight: 600; color: var(--m-azul); white-space: nowrap;
+  opacity: 0; transform: translateY(-3px); transition: opacity .25s ease, transform .25s ease; }
+.datos a.dato:nth-child(1):hover, .datos a.dato:nth-child(1):focus-visible { border-left-color: var(--m-coral); }
+.datos a.dato:nth-child(2):hover, .datos a.dato:nth-child(2):focus-visible { border-left-color: var(--m-azul); }
+.datos a.dato:nth-child(3):hover, .datos a.dato:nth-child(3):focus-visible { border-left-color: var(--m-amarillo); }
+.datos a.dato:nth-child(4):hover, .datos a.dato:nth-child(4):focus-visible { border-left-color: var(--m-coral); }
+.datos a.dato:hover .d-ir, .datos a.dato:focus-visible .d-ir { opacity: 1; transform: none; }
+@media (hover: none) { .datos .d-ir { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .datos a.dato, .datos .d-ir { transition: none; } }
 .ln-datos { grid-column: 10 / -1; border-left: 1px solid var(--regla); padding-left: 20px; align-self: start; display: grid; gap: 18px; }
 .ln-datos b { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
 .ln-datos span { font-size: 13px; color: var(--gris); }
@@ -594,10 +629,10 @@ main:focus { outline: none; }
       <div class="ap-pie">
         <p>Integramos las ciencias sociales, las artes y las humanidades, y devolvemos lo que aprendemos a los territorios donde trabajamos. Dirección en La Tebaida, Quindío.</p>
         <div class="datos">
-          <div><b>A</b><span>Categoría Minciencias, convocatoria 957 de 2024</span></div>
-          <div><b>622</b><span>Productos registrados desde 2008</span></div>
-          <div><b>29</b><span>Integrantes activos</span></div>
-          <div><b>5</b><span>Líneas de investigación</span></div>
+          <a class="dato" href="https://scienti.minciencias.gov.co/gruplac/jsp/visualiza/visualizagr.jsp?nro=00000000007065" target="_blank" rel="noopener"><b>A</b><span>Categoría Minciencias, convocatoria 957 de 2024</span><em class="d-ir" aria-hidden="true">Ver GrupLAC ↗</em></a>
+          <a class="dato" href="produccion.html"><b>622</b><span>Productos registrados desde 2008</span><em class="d-ir" aria-hidden="true">Ver producción →</em></a>
+          <a class="dato" href="integrantes.html"><b>29</b><span>Integrantes activos</span><em class="d-ir" aria-hidden="true">Ver integrantes →</em></a>
+          <a class="dato" href="lineas.html"><b>5</b><span>Líneas de investigación</span><em class="d-ir" aria-hidden="true">Ver líneas →</em></a>
         </div>
       </div>
     </div>
@@ -628,11 +663,11 @@ main:focus { outline: none; }
       </div>
       <ol class="lineas">
         <li><a href="linea-01.html">
-          <span class="l-n">01</span><span class="l-t">Dinámicas sociales e innovaciones situadas</span><span class="l-f" aria-hidden="true">→</span></a></li><li><a href="linea-02.html">
-          <span class="l-n">02</span><span class="l-t">Salud mental, bienestar y prácticas psicosociales</span><span class="l-f" aria-hidden="true">→</span></a></li><li><a href="linea-03.html">
-          <span class="l-n">03</span><span class="l-t">Territorios, mediaciones y tecnologías</span><span class="l-f" aria-hidden="true">→</span></a></li><li><a href="linea-04.html">
-          <span class="l-n">04</span><span class="l-t">Artes y contextos en la era digital</span><span class="l-f" aria-hidden="true">→</span></a></li><li><a href="linea-05.html">
-          <span class="l-n">05</span><span class="l-t">Horizontes del pensamiento filosófico</span><span class="l-f" aria-hidden="true">→</span></a></li>
+          <span class="l-n">01</span><span class="l-t">Dinámicas sociales e innovaciones situadas</span><span class="l-f" aria-hidden="true">→</span><span class="l-d">Estudia las prácticas sociales que surgen en los territorios a partir de tres conceptos: territorio, memoria y patrimonio, y cuerpo e identidades. Busca transformar esas prácticas con innovación social y emprendimientos locales, siempre en función de la justicia social y la inclusión.</span></a></li><li><a href="linea-02.html">
+          <span class="l-n">02</span><span class="l-t">Salud mental, bienestar y prácticas psicosociales</span><span class="l-f" aria-hidden="true">→</span><span class="l-d">Produce conocimiento interdisciplinario sobre los factores que influyen en la salud mental, las estrategias de bienestar y la intervención psicosocial. Se aparta del modelo biomédico, adopta enfoques decoloniales y comunitarios, y toma la subjetivación como categoría central.</span></a></li><li><a href="linea-03.html">
+          <span class="l-n">03</span><span class="l-t">Territorios, mediaciones y tecnologías</span><span class="l-f" aria-hidden="true">→</span><span class="l-d">Analiza cómo se construyen sentidos y significaciones en distintos fenómenos sociales a partir de la relación entre esos tres ejes. Viene de la cadena de Comunicación pero está abierta a toda la Escuela, y toma el cuerpo como primer territorio.</span></a></li><li><a href="linea-04.html">
+          <span class="l-n">04</span><span class="l-t">Las artes y los contextos en la era digital</span><span class="l-f" aria-hidden="true">→</span><span class="l-d">Entiende la creación de obra artística como forma de conocimiento. Tiene dos sublíneas: la expresión artística y los medios digitales, y el pensamiento artístico, la identidad y la transformación de la expresión visual y sonora.</span></a></li><li><a href="linea-05.html">
+          <span class="l-n">05</span><span class="l-t">Horizontes del pensamiento filosófico</span><span class="l-f" aria-hidden="true">→</span><span class="l-d">Define rutas de investigación para la cadena de Filosofía. Examina la relación entre filosofía, cultura y tecnología, la ciudadanía crítica y la justicia social, y el papel de la bioética frente a los desafíos de la era digital.</span></a></li>
       </ol>
     </div>
   </section>
@@ -651,8 +686,11 @@ main:focus { outline: none; }
           <ul class="dims"><li><span class="sw f-gnc"></span><b>174</b><span class="dn">Nuevo conocimiento</span><span class="dd">Artículos, libros y capítulos</span></li><li><span class="sw f-dti"></span><b>49</b><span class="dn">Desarrollo tecnológico</span><span class="dd">Conceptos e informes técnicos</span></li><li><span class="sw f-asc"></span><b>12</b><span class="dn">Apropiación social</span><span class="dd">Trabajo con comunidades</span></li><li><span class="sw f-dpc"></span><b>166</b><span class="dn">Divulgación</span><span class="dd">Eventos y circulación</span></li><li><span class="sw f-frh"></span><b>221</b><span class="dn">Formación</span><span class="dd">Tesis dirigidas y proyectos</span></li></ul>
         </div>
         <figure class="c-anios">
-          <figcaption><span>Productos por año</span><span>Año con más registros: 2023 (59) · 2026 en curso</span></figcaption>
-          <svg viewBox="0 0 418 142" role="img" aria-label="Productos por año de 2008 a 2026; el máximo es 2023 con 59."><rect x="0" y="110.2" width="16" height="9.8"><title>2008: 5 productos</title></rect><rect x="22" y="98.4" width="16" height="21.6"><title>2009: 11 productos</title></rect><rect x="44" y="84.6" width="16" height="35.4"><title>2010: 18 productos</title></rect><rect x="66" y="59.1" width="16" height="60.9"><title>2011: 31 productos</title></rect><rect x="88" y="68.9" width="16" height="51.1"><title>2012: 26 productos</title></rect><rect x="110" y="64.9" width="16" height="55.1"><title>2013: 28 productos</title></rect><rect x="132" y="78.7" width="16" height="41.3"><title>2014: 21 productos</title></rect><rect x="154" y="61.0" width="16" height="59.0"><title>2015: 30 productos</title></rect><rect x="176" y="92.5" width="16" height="27.5"><title>2016: 14 productos</title></rect><rect x="198" y="94.4" width="16" height="25.6"><title>2017: 13 productos</title></rect><rect x="220" y="90.5" width="16" height="29.5"><title>2018: 15 productos</title></rect><rect x="242" y="11.900000000000006" width="16" height="108.1"><title>2019: 55 productos</title></rect><rect x="264" y="33.5" width="16" height="86.5"><title>2020: 44 productos</title></rect><rect x="286" y="17.799999999999997" width="16" height="102.2"><title>2021: 52 productos</title></rect><rect x="308" y="27.599999999999994" width="16" height="92.4"><title>2022: 47 productos</title></rect><rect x="330" y="4.0" width="16" height="116.0"><title>2023: 59 productos</title></rect><rect x="352" y="19.700000000000003" width="16" height="100.3"><title>2024: 51 productos</title></rect><rect x="374" y="13.799999999999997" width="16" height="106.2"><title>2025: 54 productos</title></rect><rect class="curso" x="396" y="25.599999999999994" width="16" height="94.4"><title>2026: 48 productos</title></rect><text x="8.0" y="136" text-anchor="middle">2008</text><text x="118.0" y="136" text-anchor="middle">2013</text><text x="250.0" y="136" text-anchor="middle">2019</text><text x="404.0" y="136" text-anchor="middle">2026</text></svg>
+          <figcaption><b>Desde 2019, el grupo produce casi tres veces más por año.</b><span>Productos por año<i class="solo-raton"> · pase el ratón sobre una barra para ver su valor</i> · la barra clara es 2026, que va en curso</span></figcaption>
+          <div class="ba" role="img" aria-label="Productos por año de 2008 a 2026. Entre 2008 y 2018 el promedio fue de 19 al año; entre 2019 y 2025, de 52 al año. El año con más registros es 2023, con 59. 2026 va en curso, con 48.">
+            <div class="ba-zona" aria-hidden="true"><div class="ba-b" style="height:8.5%"><span class="ba-v">5</span></div><div class="ba-b" style="height:18.6%"><span class="ba-v">11</span></div><div class="ba-b" style="height:30.5%"><span class="ba-v">18</span></div><div class="ba-b" style="height:52.5%"><span class="ba-v">31</span></div><div class="ba-b" style="height:44.1%"><span class="ba-v">26</span></div><div class="ba-b" style="height:47.5%"><span class="ba-v">28</span></div><div class="ba-b" style="height:35.6%"><span class="ba-v">21</span></div><div class="ba-b" style="height:50.8%"><span class="ba-v">30</span></div><div class="ba-b" style="height:23.7%"><span class="ba-v">14</span></div><div class="ba-b" style="height:22.0%"><span class="ba-v">13</span></div><div class="ba-b" style="height:25.4%"><span class="ba-v">15</span></div><div class="ba-b" style="height:93.2%"><span class="ba-v">55</span></div><div class="ba-b" style="height:74.6%"><span class="ba-v">44</span></div><div class="ba-b" style="height:88.1%"><span class="ba-v">52</span></div><div class="ba-b" style="height:79.7%"><span class="ba-v">47</span></div><div class="ba-b" style="height:100.0%"><span class="ba-v">59</span></div><div class="ba-b" style="height:86.4%"><span class="ba-v">51</span></div><div class="ba-b" style="height:91.5%"><span class="ba-v">54</span></div><div class="ba-b curso" style="height:81.4%"><span class="ba-v">48 · en curso</span></div><div class="ba-prom" style="left:0.00%;width:57.89%;bottom:32.7%"><span>19 al año</span></div><div class="ba-prom" style="left:57.89%;width:36.84%;bottom:87.7%"><span>52 al año</span></div></div>
+            <div class="ba-ejes" aria-hidden="true"><span>2008</span><span></span><span></span><span></span><span></span><span>2013</span><span></span><span></span><span></span><span></span><span></span><span>2019</span><span></span><span></span><span></span><span></span><span></span><span></span><span>2026</span></div>
+          </div>
         </figure>
       </div>
     </div>

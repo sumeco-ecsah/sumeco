@@ -9,14 +9,14 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon-180x180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Línea 02: Salud mental, bienestar y prácticas psicosociales · SUMECO</title>
-<meta name="description" content="Aborda la salud mental y el bienestar desde lo colectivo: acompañamiento psicosocial, prevención y cuidado en escuelas, comunidades y contextos de violencia.">
+<meta name="description" content="Produce conocimiento interdisciplinario sobre los factores que influyen en la salud mental, las estrategias de bienestar y la intervención psicosocial. Se aparta del modelo biomédico, adopta enfoques decoloniales y comunitarios, y toma la subjetivación como categoría central.">
 <link rel="canonical" href="https://sumeco-ecsah.github.io/sumeco/linea-02.html">
 <meta name="theme-color" content="#1B365D">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="SUMECO · UNAD">
 <meta property="og:title" content="Línea 02: Salud mental, bienestar y prácticas psicosociales · SUMECO">
-<meta property="og:description" content="Aborda la salud mental y el bienestar desde lo colectivo: acompañamiento psicosocial, prevención y cuidado en escuelas, comunidades y contextos de violencia.">
+<meta property="og:description" content="Produce conocimiento interdisciplinario sobre los factores que influyen en la salud mental, las estrategias de bienestar y la intervención psicosocial. Se aparta del modelo biomédico, adopta enfoques decoloniales y comunitarios, y toma la subjetivación como categoría central.">
 <meta property="og:url" content="https://sumeco-ecsah.github.io/sumeco/linea-02.html">
 <meta property="og:image" content="https://sumeco-ecsah.github.io/sumeco/img/sumeco-compartir.jpg">
 <meta property="og:image:width" content="1200">
@@ -106,11 +106,24 @@ img { display: block; max-width: 100%; height: auto; }
 .dims .dn { grid-column: 2; font-size: 14px; font-weight: 500; }
 .dims .dd { grid-column: 2; font-size: 12.5px; color: var(--gris); }
 .c-anios { grid-column: 4 / -1; }
-.c-anios figcaption { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--gris); margin-bottom: 14px; flex-wrap: wrap; }
-.c-anios svg { width: 100%; height: auto; overflow: visible; }
-.c-anios rect { fill: var(--tinta); }
-.c-anios rect.curso { fill: none; stroke: var(--tinta); stroke-width: 1; stroke-dasharray: 2 2; }
-.c-anios text { font-family: var(--sans); font-size: 11px; fill: var(--gris); }
+.c-anios figcaption { margin-bottom: 28px; }
+.c-anios figcaption b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.25; letter-spacing: -.01em; }
+.c-anios figcaption span { display: block; font-size: 13px; color: var(--gris); margin-top: 6px; }
+.ba-zona { position: relative; height: clamp(160px, 18vw, 230px); display: flex; align-items: flex-end; gap: clamp(3px, .5vw, 8px); border-bottom: 1px solid var(--tinta); }
+.ba-b { position: relative; flex: 1; background: var(--tinta); transition: background .2s ease; }
+.ba-b.curso { background: #B9BFC6; }
+.ba-b:hover { background: var(--m-azul); }
+.ba-b.curso:hover { background: #8E98A3; }
+.ba-v { position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, -4px); font-size: 12px; font-weight: 600; color: var(--tinta);
+  white-space: nowrap; background: var(--papel, #FBFBF9); padding: 1px 4px; opacity: 0; pointer-events: none; transition: opacity .15s ease; z-index: 2; }
+.ba-b:hover .ba-v { opacity: 1; }
+.ba-prom { position: absolute; border-top: 1.5px dashed var(--m-coral); pointer-events: none; }
+.ba-prom span { position: absolute; left: 0; bottom: 3px; font-size: 12px; font-weight: 600; color: var(--m-coral); background: var(--papel, #FBFBF9); padding: 0 4px; white-space: nowrap; }
+.ba-ejes { display: flex; gap: clamp(3px, .5vw, 8px); margin-top: 8px; }
+.ba-ejes span { flex: 1; font-size: 13px; color: var(--gris); text-align: center; white-space: nowrap; overflow: visible; display: flex; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .ba-b, .ba-v { transition: none; } }
+.solo-raton { font-style: normal; }
+@media (hover: none) { .solo-raton { display: none; } }
 
 /* Publicaciones */
 .pubs { list-style: none; border-top: 1px solid var(--tinta); }
@@ -312,6 +325,28 @@ img { display: block; max-width: 100%; height: auto; }
 .ln-txt h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.06; letter-spacing: -.02em; }
 .ln-q { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.3; margin-top: 16px; }
 .ln-d { font-size: 16.5px; max-width: 58ch; margin-top: 16px; color: #3E4248; }
+.ln-fuente { font-size: 12px; color: var(--gris); max-width: 72ch; margin-top: 14px; line-height: 1.5; }
+.lineas .l-d { grid-column: 2 / span 9; font-size: 15px; line-height: 1.55; color: #3E4248; max-width: 72ch; }
+.lineas-d .l-d { margin-top: 8px; }
+/* Portada: la descripción se despliega al pasar el ratón o al llegar con el teclado */
+.lineas:not(.lineas-d) .l-d { max-height: 0; opacity: 0; overflow: hidden; margin-top: 0;
+  transition: max-height .4s ease, opacity .3s ease, margin-top .4s ease; }
+.lineas:not(.lineas-d) a:hover .l-d, .lineas:not(.lineas-d) a:focus-visible .l-d { max-height: 9em; opacity: 1; margin-top: 8px; }
+@media (hover: none) { .lineas:not(.lineas-d) .l-d { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lineas:not(.lineas-d) .l-d { transition: none; } }
+@media (max-width: 640px) { .lineas .l-d { grid-column: 2 / -1; } }
+/* Portada: cifras enlazadas */
+.datos a.dato { display: block; border-left: 1px solid var(--regla); padding-left: 14px; color: inherit; text-decoration: none;
+  transition: border-color .25s ease; }
+.datos .d-ir { display: block; margin-top: 10px; font-style: normal; font-size: 12px; font-weight: 600; color: var(--m-azul); white-space: nowrap;
+  opacity: 0; transform: translateY(-3px); transition: opacity .25s ease, transform .25s ease; }
+.datos a.dato:nth-child(1):hover, .datos a.dato:nth-child(1):focus-visible { border-left-color: var(--m-coral); }
+.datos a.dato:nth-child(2):hover, .datos a.dato:nth-child(2):focus-visible { border-left-color: var(--m-azul); }
+.datos a.dato:nth-child(3):hover, .datos a.dato:nth-child(3):focus-visible { border-left-color: var(--m-amarillo); }
+.datos a.dato:nth-child(4):hover, .datos a.dato:nth-child(4):focus-visible { border-left-color: var(--m-coral); }
+.datos a.dato:hover .d-ir, .datos a.dato:focus-visible .d-ir { opacity: 1; transform: none; }
+@media (hover: none) { .datos .d-ir { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .datos a.dato, .datos .d-ir { transition: none; } }
 .ln-datos { grid-column: 10 / -1; border-left: 1px solid var(--regla); padding-left: 20px; align-self: start; display: grid; gap: 18px; }
 .ln-datos b { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
 .ln-datos span { font-size: 13px; color: var(--gris); }
@@ -437,7 +472,8 @@ main:focus { outline: none; }
       <p class="ln-num">02</p>
       <div class="ln-txt">
         <h1>Salud mental, bienestar y prácticas psicosociales</h1>
-        <p class="ln-d">Aborda la salud mental y el bienestar desde lo colectivo: acompañamiento psicosocial, prevención y cuidado en escuelas, comunidades y contextos de violencia.</p>
+        <p class="ln-d">Produce conocimiento interdisciplinario sobre los factores que influyen en la salud mental, las estrategias de bienestar y la intervención psicosocial. Se aparta del modelo biomédico, adopta enfoques decoloniales y comunitarios, y toma la subjetivación como categoría central.</p>
+        <p class="ln-fuente">Fuente: Universidad Nacional Abierta y a Distancia. (2025). <i>Líneas de investigación e innovación</i> [Documento institucional]. Escuela de Ciencias Sociales, Artes y Humanidades.</p>
       </div>
       <div class="ln-datos">
         <div><b>236</b><span>productos relacionados</span><div class="franja" aria-hidden="true"><span class="f-gnc" style="flex:74" title="Nuevo conocimiento: 74"></span><span class="f-dti" style="flex:3" title="Desarrollo tecnológico: 3"></span><span class="f-asc" style="flex:4" title="Apropiación social: 4"></span><span class="f-dpc" style="flex:36" title="Divulgación: 36"></span><span class="f-frh" style="flex:119" title="Formación: 119"></span></div></div>
