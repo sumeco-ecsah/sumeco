@@ -100,9 +100,31 @@ img { display: block; max-width: 100%; height: auto; }
 .c-dim { grid-column: 4 / -1; }
 .franja { display: flex; height: 10px; gap: 2px; margin-bottom: 26px; }
 .f-gnc { background: #121417; } .f-dti { background: #3E5566; } .f-asc { background: #8A6A3B; } .f-dpc { background: #7C8C96; } .f-frh { background: #C9CED2; }
-.dims { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
-.dims li { display: grid; grid-template-columns: 10px 1fr; column-gap: 10px; align-items: baseline; }
-.dims .sw { width: 10px; height: 10px; align-self: center; }
+.dims { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 20px; row-gap: 0; }
+/* cada tipo ocupa 4 filas compartidas: número, nombre, descripción y «Ver…» quedan a la misma altura en todas las columnas */
+.dims li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.dims a { display: grid; grid-row: span 4; grid-template-rows: subgrid; grid-template-columns: 10px 1fr; column-gap: 10px; row-gap: 4px;
+  align-items: start; color: inherit; text-decoration: none; padding-bottom: 6px; }
+.dims b { line-height: 1.1; }
+.dims .sw { margin-top: 12px; }
+.dims .d-ir { grid-column: 2; font-style: normal; font-size: 12px; color: var(--gris); margin-top: 6px; opacity: 0; transform: translateY(-3px);
+  transition: opacity .25s ease, transform .25s ease; }
+.dims .d-ir span { display: block; }
+.dims .d-ir span + span { font-weight: 600; color: var(--m-azul, #1B365D); }
+.dims a:hover .d-ir, .dims a:focus-visible .d-ir { opacity: 1; transform: none; }
+.dims a:hover .dn, .dims a:focus-visible .dn { text-decoration: underline; text-underline-offset: 3px; }
+.franja span { transition: opacity .25s ease, transform .25s ease; }
+.c-dim:has(.dims a:hover) .franja span, .c-dim:has(.dims a:focus-visible) .franja span { opacity: .25; }
+.c-dim:has(.dims li:nth-child(1) a:hover) .f-gnc, .c-dim:has(.dims li:nth-child(2) a:hover) .f-dti,
+.c-dim:has(.dims li:nth-child(3) a:hover) .f-asc, .c-dim:has(.dims li:nth-child(4) a:hover) .f-dpc,
+.c-dim:has(.dims li:nth-child(5) a:hover) .f-frh,
+.c-dim:has(.dims li:nth-child(1) a:focus-visible) .f-gnc, .c-dim:has(.dims li:nth-child(2) a:focus-visible) .f-dti,
+.c-dim:has(.dims li:nth-child(3) a:focus-visible) .f-asc, .c-dim:has(.dims li:nth-child(4) a:focus-visible) .f-dpc,
+.c-dim:has(.dims li:nth-child(5) a:focus-visible) .f-frh { opacity: 1; transform: scaleY(2); }
+.dims-nota { font-size: 12px; color: var(--gris); margin-top: 4px; }
+@media (hover: none) { .dims .d-ir { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dims .d-ir, .franja span { transition: none; } }
+.dims .sw { width: 10px; height: 10px; }
 .dims b { font-family: var(--serif); font-weight: 400; font-size: 30px; letter-spacing: -.02em; }
 .dims .dn { grid-column: 2; font-size: 14px; font-weight: 500; }
 .dims .dd { grid-column: 2; font-size: 12.5px; color: var(--gris); }
@@ -676,14 +698,15 @@ main:focus { outline: none; }
     <div class="cont">
       <div class="sec-cab">
         <p class="rot">Producción</p>
-        <h2>Lo que el grupo ha producido desde 2008.</h2>
-        <a class="mas" href="produccion.html">Explorar los 622 productos</a>
+        <h2>Lo que el grupo ha producido desde&nbsp;2008.</h2>
+        <a class="mas" href="produccion.html">Explorar la producción →</a>
       </div>
       <div class="cifras">
         <div class="c-total"><b>622</b><span>productos y trabajos dirigidos, según GrupLAC</span></div>
         <div class="c-dim">
           <div class="franja" aria-hidden="true"><span class="f-gnc" style="flex:174" title="Nuevo conocimiento: 174"></span><span class="f-dti" style="flex:49" title="Desarrollo tecnológico: 49"></span><span class="f-asc" style="flex:12" title="Apropiación social: 12"></span><span class="f-dpc" style="flex:166" title="Divulgación: 166"></span><span class="f-frh" style="flex:221" title="Formación: 221"></span></div>
-          <ul class="dims"><li><span class="sw f-gnc"></span><b>174</b><span class="dn">Nuevo conocimiento</span><span class="dd">Artículos, libros y capítulos</span></li><li><span class="sw f-dti"></span><b>49</b><span class="dn">Desarrollo tecnológico</span><span class="dd">Conceptos e informes técnicos</span></li><li><span class="sw f-asc"></span><b>12</b><span class="dn">Apropiación social</span><span class="dd">Trabajo con comunidades</span></li><li><span class="sw f-dpc"></span><b>166</b><span class="dn">Divulgación</span><span class="dd">Eventos y circulación</span></li><li><span class="sw f-frh"></span><b>221</b><span class="dn">Formación</span><span class="dd">Tesis dirigidas y proyectos</span></li></ul>
+          <ul class="dims"><li><a href="produccion.html?dim=gnc"><span class="sw f-gnc"></span><b>174</b><span class="dn">Nuevo conocimiento</span><span class="dd">Artículos, libros y capítulos</span><em class="d-ir"><span>28 % del total</span><span>Ver los 174 →</span></em></a></li><li><a href="produccion.html?dim=dti"><span class="sw f-dti"></span><b>49</b><span class="dn">Desarrollo tecnológico</span><span class="dd">Conceptos e informes técnicos</span><em class="d-ir"><span>8 % del total</span><span>Ver los 49 →</span></em></a></li><li><a href="produccion.html?dim=asc"><span class="sw f-asc"></span><b>12</b><span class="dn">Apropiación social</span><span class="dd">Trabajo con comunidades</span><em class="d-ir"><span>2 % del total</span><span>Ver los 12 →</span></em></a></li><li><a href="produccion.html?dim=dpc"><span class="sw f-dpc"></span><b>166</b><span class="dn">Divulgación</span><span class="dd">Eventos y circulación</span><em class="d-ir"><span>27 % del total</span><span>Ver los 166 →</span></em></a></li><li><a href="produccion.html?dim=frh"><span class="sw f-frh"></span><b>221</b><span class="dn">Formación</span><span class="dd">Tesis dirigidas y proyectos</span><em class="d-ir"><span>36 % del total</span><span>Ver los 221 →</span></em></a></li></ul>
+          <p class="dims-nota">Clasificación según las tipologías de producto de Minciencias.</p>
         </div>
         <figure class="c-anios">
           <figcaption><b>Desde 2019, el grupo produce casi tres veces más por año.</b><span>Productos por año<i class="solo-raton"> · pase el ratón sobre una barra para ver su valor</i> · la barra clara es 2026, que va en curso</span></figcaption>
