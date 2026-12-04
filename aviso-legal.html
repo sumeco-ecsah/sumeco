@@ -234,7 +234,10 @@ img { display: block; max-width: 100%; height: auto; }
 /* Paleta oficial (GUIA_DE_USO_Y_PALETA.txt) */
 :root { --m-azul: #1B365D; --m-coral: #B85042; --m-amarillo: #C8963E; --m-ocre-texto: #8A6224;
   --tinta: #1A202C; --acento: #1B365D; --noche: #142842; }
-.cab { border-bottom: 0; position: relative; }
+/* Cabecera fija: queda arriba mientras se desplaza el contenido. scroll-padding evita que tape los anclajes. */
+.cab { border-bottom: 0; position: sticky; top: 0; z-index: 40; background: var(--papel); }
+html { scroll-padding-top: 104px; }
+@media (max-width: 640px) { html { scroll-padding-top: 88px; } }
 .cab::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
   background: linear-gradient(90deg, var(--m-azul) 0 33.33%, var(--m-coral) 33.33% 66.66%, var(--m-amarillo) 66.66% 100%); }
 .cab .cont { min-height: 88px; }
@@ -512,7 +515,7 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 560px) { .hbar a { grid-template-columns: 1fr 56px; } .h-b { grid-column: 1 / -1; grid-row: 2; } .h-c { grid-row: 1; grid-column: 2; } }
 
 .leg { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-top: clamp(28px, 3vw, 44px); padding-bottom: 64px; }
-.leg-ind { grid-column: 1 / span 3; position: sticky; top: 24px; align-self: start; font-size: 14px; }
+.leg-ind { grid-column: 1 / span 3; position: sticky; top: 112px; align-self: start; font-size: 14px; }
 .leg-ind p { font-weight: 500; margin-bottom: 8px; }
 .leg-ind ol { list-style: none; display: grid; gap: 6px; }
 .leg-ind a { color: var(--gris); text-decoration: none; }
